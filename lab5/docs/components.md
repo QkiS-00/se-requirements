@@ -45,5 +45,6 @@ flowchart LR
 | Сервіс пошуку | «Сервіс пошуку» у sequence-діаграмах (завдання 3) |
 | SearchAPI: searchBooks, getBranchInfo | повідомлення M3 і M7 (завдання 4) |
 | ICatalogData | виклики до Книга, Примірник, Видача, Бібліотека в sequence S1 (завдання 3) |
+| findLibraryById | getBranch(libraryId) у sequence S1 і findById(libraryId) у sequence S5 (в архітектурі одна операція) |
 | БД бібліотечної мережі | сутності ER-моделі (завдання 1) |
 | Обмеження HTTPS і 30 запитів на хвилину | NFR-6 (завдання 2) |
