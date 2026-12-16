@@ -30,5 +30,5 @@
 3. Обробка перевищення ліміту 30 запитів/хв (HTTP 429) як збою M11 із завдання 4: `spec.md` (`88f3c20`), примітки (`4648258`).
 
 Виправлення зауважень після рев'ю викладача:
-- Перехід на нотацію UML component у PlantUML з портами `HTTPS in` і `SQL out` та lollipop/socket лише на межах заміни постачальника: `spec.md` (`a0bdd55`), `components.puml` і `components.svg` (`8afd261`), узгодження назви «Інтерфейс пошуку» у Mermaid-копії (`a7aae9a`).
+- Перехід на нотацію UML component у PlantUML з портами `HTTPS in` і `SQL out` та lollipop/socket лише на межах заміни постачальника: `spec.md` (`cb33e7c`), `components.puml` і `components.svg` (`9614770`), узгодження назви «Інтерфейс пошуку» у Mermaid-копії (`8363564`).
 - Додавання полів `Status` і `Decision Drivers` (MADR) в `ADR 0001`, уточнення описів комітів у `DEFENSE.md` та фіксація сліду в `ai/lab5.md` виконані окремими комітами.
