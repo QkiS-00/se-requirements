@@ -1,0 +1,35 @@
+@startuml
+skinparam componentStyle uml2
+skinparam shadowing false
+left to right direction
+title Діаграма компонентів: пошук книги у філіях
+
+actor "Шукач книги\n(Читач або Бібліотекар)" as User
+
+package "Система пошуку книги — межа системи" as SYS {
+  component "Інтерфейс пошуку" as UI
+
+  component "Бекенд пошуку" as BE {
+    portin "HTTPS in" as pIn
+    portout "SQL out" as pOut
+    component "API пошуку" as API
+    component "Сервіс пошуку" as SS
+    component "Доступ до даних" as DA
+    pIn --> API
+    API ..> SS : ISearchService\nsearchBooks, getBranchInfo
+    SS ..> DA : ICatalogData\nfindByTitleOrAuthor, findCopiesByBook,\nfindActiveLoansByCopies, findLibraryById
+    DA --> pOut
+  }
+
+  database "БД бібліотечної мережі" as DB
+}
+
+note bottom of pIn
+  Ліміт: 30 запитів на хвилину
+  з однієї IP (NFR-6)
+end note
+
+User --> UI : використовує
+UI -(0- pIn : SearchAPI (HTTPS)
+pOut -(0- DB : SQL
+@enduml
