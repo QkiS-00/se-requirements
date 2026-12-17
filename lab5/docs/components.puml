@@ -16,15 +16,15 @@ package "Система пошуку книги — межа системи" as 
     component "Сервіс пошуку" as SS
     component "Доступ до даних" as DA
     pIn --> API
-    API ..> SS : ISearchService\nsearchBooks, getBranchInfo
-    SS ..> DA : ICatalogData\nfindByTitleOrAuthor, findCopiesByBook,\nfindActiveLoansByCopies, findLibraryById
+    API ..down..> SS : виклик логіки пошуку\n(searchBooks, getBranchInfo)
+    SS ..down..> DA : запити до каталогу\n(findByTitleOrAuthor, findCopiesByBook,\nfindActiveLoansByCopies, findLibraryById)
     DA --> pOut
   }
 
   database "БД бібліотечної мережі" as DB
 }
 
-note bottom of pIn
+note right of pIn
   Ліміт: 30 запитів на хвилину
   з однієї IP (NFR-6)
 end note
