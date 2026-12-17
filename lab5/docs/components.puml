@@ -1,6 +1,10 @@
 @startuml
 skinparam componentStyle uml2
 skinparam shadowing false
+skinparam defaultFontSize 14
+skinparam interfaceFontSize 14
+skinparam nodesep 50
+skinparam ranksep 60
 top to bottom direction
 title Діаграма компонентів: пошук книги у філіях
 
@@ -8,28 +12,51 @@ actor "Шукач книги\n(Читач або Бібліотекар)" as Use
 
 package "Система пошуку книги — межа системи" as SYS {
   component "Інтерфейс пошуку" as UI
+  () "SearchAPI\n(HTTPS)" as ISA
 
   component "Бекенд пошуку" as BE {
     portin "HTTPS in" as pIn
-    portout "SQL out" as pOut
     component "API пошуку" as API
+    () "ISearchService" as IS
     component "Сервіс пошуку" as SS
+    () "ICatalogData" as IC
     component "Доступ до даних" as DA
-    pIn --> API
-    API .down.> SS : виклик логіки пошуку\n(searchBooks, getBranchInfo)
-    SS .down.> DA : запити до каталогу\n(findByTitleOrAuthor, findCopiesByBook,\nfindActiveLoansByCopies, findLibraryById)
-    DA --> pOut
+    portout "SQL out" as pOut
   }
 
+  () "SQL" as ISQL
   database "БД бібліотечної мережі" as DB
 }
+
+User --> UI : використовує
+UI --( ISA
+ISA -- pIn
+pIn --> API
+API --( IS
+IS -- SS
+SS --( IC
+IC -- DA
+DA --> pOut
+pOut --( ISQL
+ISQL -- DB
 
 note right of pIn
   Ліміт: 30 запитів на хвилину
   з однієї IP (NFR-6)
 end note
 
-User --> UI : використовує
-UI -(0- pIn : SearchAPI (HTTPS)
-pOut -(0- DB : SQL
+note right of IS
+  searchBooks, getBranchInfo
+end note
+
+note right of IC
+  findByTitleOrAuthor, findCopiesByBook,
+  findActiveLoansByCopies, findLibraryById
+end note
+
+legend bottom
+  Нотація: кружечок (lollipop) — надаваний інтерфейс (provided),
+  дуга (socket) — потрібний інтерфейс (required),
+  квадрат на межі компонента — порт; стрілка від порту — делегування.
+end legend
 @enduml
