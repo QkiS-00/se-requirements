@@ -16,8 +16,8 @@ package "Система пошуку книги — межа системи" as 
     component "Сервіс пошуку" as SS
     component "Доступ до даних" as DA
     pIn --> API
-    API ..down..> SS : виклик логіки пошуку\n(searchBooks, getBranchInfo)
-    SS ..down..> DA : запити до каталогу\n(findByTitleOrAuthor, findCopiesByBook,\nfindActiveLoansByCopies, findLibraryById)
+    API .down.> SS : виклик логіки пошуку\n(searchBooks, getBranchInfo)
+    SS .down.> DA : запити до каталогу\n(findByTitleOrAuthor, findCopiesByBook,\nfindActiveLoansByCopies, findLibraryById)
     DA --> pOut
   }
 
