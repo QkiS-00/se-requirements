@@ -1,7 +1,7 @@
 @startuml
 skinparam componentStyle uml2
 skinparam shadowing false
-left to right direction
+top to bottom direction
 title Діаграма компонентів: пошук книги у філіях
 
 actor "Шукач книги\n(Читач або Бібліотекар)" as User
